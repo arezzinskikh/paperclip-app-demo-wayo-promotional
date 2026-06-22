@@ -1,131 +1,158 @@
-// Mobile nav toggle
-const hamburger = document.getElementById('hamburger');
-const navLinks = document.getElementById('navLinks');
-hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
-
-// Close nav when link clicked
-navLinks.querySelectorAll('a').forEach(a => {
-  a.addEventListener('click', () => navLinks.classList.remove('open'));
-});
-
-// Hebrew / English toggle
-const langBtn = document.getElementById('langBtn');
-const body = document.body;
-
+// ===== Translation Data =====
 const translations = {
   en: {
-    lang: 'עברית',
-    navServices: 'Services', navWhy: 'Why Us', navCustomers: 'Customers', navContact: 'Contact',
-    navCta: 'Get Started',
-    heroBadge: 'Managed Multi-Cloud Services',
-    heroH1: 'We <em>Automate</em> Your Cloud Infrastructure',
-    heroTagline: 'automate it',
-    stat1: '15+ Years', stat1l: 'of Experience',
-    stat2: '50+', stat2l: 'Enterprise Clients',
-    stat3: '100+', stat3l: 'Projects Delivered',
-    stat4: '3', stat4l: 'Cloud Platforms',
-    ctaPrimary: 'Get Started', ctaSecondary: 'Learn More',
-    servLabel: 'What We Do', servH2: 'Our Services', servP: 'End-to-end cloud and DevOps solutions tailored for enterprises.',
-    whyLabel: 'Why Choose Us', whyH2: 'The Wayo Advantage', whyP: 'Trusted by Israel\'s leading enterprises for a decade.',
-    custLabel: 'Clients', custH2: 'Our Customers', custP: 'Trusted by leading Israeli organizations across finance, health, and tech.',
-    contLabel: 'Reach Out', contH2: 'Contact Us', contP: 'Ready to modernize your infrastructure? Let\'s talk.',
-    footer: '© 2026 Wayo. All rights reserved.'
+    navServices: "Services",
+    navWhy: "Why Us",
+    navCustomers: "Customers",
+    navContact: "Contact",
+    langBtn: "עברית",
+    heroTagline: "automate it",
+    heroTitle: "Managed Multi-Cloud Services",
+    heroDesc: "We adapt optimal methodologies, modern technologies and solutions to fit your unique needs, helping you achieve your development, infrastructure, cloud environments and planning goals.",
+    heroCta: "Contact Us",
+    servicesTitle: "Our Services",
+    servicesSubtitle: "Tailored solutions in DevOps, Cloud Architecture, and Automation",
+    svc1Title: "DevOps as a Service",
+    svc1Desc: "AWS, Azure, GCP, Digital Ocean Kubernetes, Tanzu, OpenShift. Technical system support, CI/CD and SRE services.",
+    svc2Title: "Architecture as a Service",
+    svc2Desc: "Solution architecture services, modern software architecture, performance and scalability, business automation development.",
+    svc3Title: "Cloud Consultation",
+    svc3Desc: "Large-scale architecture, microservices and micro-frontends, event-driven solutions, modernization.",
+    svc4Title: "Automation Development",
+    svc4Desc: "Automation framework development, CI/CD pipeline integrations, monitoring, automation tests — Selenium, Playwright, Appium and more.",
+    whyTitle: "Why Choose Us",
+    whySubtitle: "15+ years of experience delivering cloud and DevOps excellence",
+    why1Title: "Deep Industry Experience",
+    why1Desc: "We offer complete DevOps, web and software development teams for project work, dedicated to supporting and enhancing your product teams.",
+    why2Title: "Consulting Expertise",
+    why2Desc: "We provide innovative solutions and consulting services to top global companies utilizing leading-edge technologies for multi-discipline projects.",
+    why3Title: "Rapid Value Creation",
+    why3Desc: "More than 15 years experience in on and off-premise environments. Wayo provides staff augmentation services using highly experienced development staff.",
+    custTitle: "Customers & Leading Projects",
+    custSubtitle: "Trusted by startups, enterprises, and public sector organizations",
+    tag1: "Cloud Native K8S",
+    tag2: "IaC / GitOps",
+    tag3: "Micro-services & Micro-frontends",
+    tag4: "AWS / Azure / GCP CI/CD",
+    tag5: "Event-driven Kafka",
+    tag6: "Tanzu & OpenShift",
+    tag7: "ArgoCD",
+    tag8: "Playwright Automation",
+    tag9: "GOV Sector Projects",
+    tag10: "Enterprise Infrastructure",
+    tag11: "AI-Powered Pipelines",
+    tag12: "AIOps & Monitoring",
+    tag13: "MLOps & LLM Infrastructure",
+    stat1: "Years of Experience",
+    stat2: "Enterprise Clients",
+    stat3: "Projects Delivered",
+    stat4: "Cloud Platforms",
+    aiBadge: "New",
+    svc5Title: "AI & MLOps Services",
+    svc5Desc: "AI-powered CI/CD pipelines, AIOps monitoring & anomaly detection, LLM deployment infrastructure, MLOps workflows, and AI-assisted IaC generation — built for production at scale.",
+    contactTitle: "Get In Touch",
+    contactDesc: "Ready to supercharge your cloud infrastructure? Let's talk.",
+    contactPhone: "+972-050-8230037",
+    contactEmail: "alex@wayo.co.il",
+    contactLinkedin: "Wayo LinkedIn",
+    contactAlex: "Alex Rezzinskikh",
+    footerText: "© 2026 Wayo. All rights reserved."
   },
   he: {
-    lang: 'English',
-    navServices: 'שירותים', navWhy: 'למה אנחנו', navCustomers: 'לקוחות', navContact: 'צור קשר',
-    navCta: 'התחל עכשיו',
-    heroBadge: 'שירותי ענן מנוהלים',
-    heroH1: 'אנחנו <em>מאוטמטים</em> את תשתית הענן שלך',
-    heroTagline: 'לאוטמט את זה',
-    stat1: '+15 שנים', stat1l: 'ניסיון',
-    stat2: '+50', stat2l: 'לקוחות ארגוניים',
-    stat3: '+100', stat3l: 'פרויקטים שנמסרו',
-    stat4: '3', stat4l: 'פלטפורמות ענן',
-    ctaPrimary: 'התחל עכשיו', ctaSecondary: 'קרא עוד',
-    servLabel: 'מה אנחנו עושים', servH2: 'השירותים שלנו', servP: 'פתרונות ענן ו-DevOps מקצה לקצה לארגונים.',
-    whyLabel: 'למה לבחור בנו', whyH2: 'היתרון של Wayo', whyP: 'מהימן על ידי ארגוני האליטה של ישראל למעלה מעשור.',
-    custLabel: 'לקוחות', custH2: 'הלקוחות שלנו', custP: 'אמון על ידי ארגונים ישראליים מובילים.',
-    contLabel: 'צור קשר', contH2: 'צור קשר', contP: 'מוכן לשדרג את התשתית שלך? בוא נדבר.',
-    footer: '© 2026 Wayo. כל הזכויות שמורות.'
+    navServices: "שירותים",
+    navWhy: "למה לבחור בנו",
+    navCustomers: "לקוחות",
+    navContact: "צור קשר",
+    langBtn: "English",
+    heroTagline: "automate it",
+    heroTitle: "שירותי ענן מנוהלים מרובי-ענן",
+    heroDesc: "אנו מתאימים את המתודולוגיות, הטכנולוגיות והפתרונות המתקדמים ביותר לצרכים הייחודיים שלך.",
+    heroCta: "צרו קשר",
+    servicesTitle: "השירותים שלנו",
+    servicesSubtitle: "פתרונות מותאמים אישית ב-DevOps, ארכיטקטורת ענן ואוטומציה",
+    svc1Title: "DevOps כשירות",
+    svc1Desc: "AWS, Azure, GCP, Digital Ocean Kubernetes, Tanzu, OpenShift. תמיכה טכנית, שירותי CI/CD ו-SRE.",
+    svc2Title: "ארכיטקטורה כשירות",
+    svc2Desc: "שירותי ארכיטקטורת פתרונות, ארכיטקטורת תוכנה מודרנית, ביצועים וסקלביליות.",
+    svc3Title: "ייעוץ ענן",
+    svc3Desc: "ארכיטקטורה בקנה מידה גדול, מיקרו-שירותים, פתרונות מונחי אירועים.",
+    svc4Title: "פיתוח אוטומציה",
+    svc4Desc: "פיתוח מסגרות אוטומציה, אינטגרציות CI/CD, ניטור, בדיקות — Selenium, Playwright, Appium ועוד.",
+    whyTitle: "למה לבחור בנו",
+    whySubtitle: "מעל 15 שנות ניסיון במתן מצוינות בענן ו-DevOps",
+    why1Title: "ניסיון עמוק בתעשייה",
+    why1Desc: "אנו מציעים צוותי DevOps, פיתוח ותוכנה לעבודת פרויקטים.",
+    why2Title: "מומחיות ייעוצית",
+    why2Desc: "אנו מספקים פתרונות חדשניים ושירותי ייעוץ לחברות מובילות בעולם.",
+    why3Title: "יצירת ערך מהירה",
+    why3Desc: "מעל 15 שנות ניסיון בסביבות On-Premise ו-Cloud. Wayo מספקת שירותי הגדלת צוות.",
+    custTitle: "לקוחות ופרויקטים מובילים",
+    custSubtitle: "מובילים על ידי סטארטאפים, ארגונים גדולים ומגזר ציבורי",
+    tag1: "Cloud Native K8S", tag2: "IaC / GitOps", tag3: "Micro-services & Micro-frontends",
+    tag4: "AWS / Azure / GCP CI/CD", tag5: "Event-driven Kafka", tag6: "Tanzu & OpenShift",
+    tag7: "ArgoCD", tag8: "Playwright Automation",
+    tag9: "פרויקטים במגזר הממשלתי",
+    tag10: "תשתיות ארגוניות",
+    tag11: "צינורות מונעי AI",
+    tag12: "AIOps וניטור",
+    tag13: "MLOps ותשתית LLM",
+    stat1: "שנות ניסיון",
+    stat2: "לקוחות ארגוניים",
+    stat3: "פרויקטים שהושלמו",
+    stat4: "פלטפורמות ענן",
+    aiBadge: "חדש",
+    svc5Title: "שירותי AI ו-MLOps",
+    svc5Desc: "צינורות CI/CD מבוססי AI, ניטור AIOps, תשתית LLM, תהליכי MLOps.",
+    contactTitle: "צרו קשר",
+    contactDesc: "מוכנים לשדרג את תשתית הענן שלך? בואו נדבר.",
+    contactPhone: "+972-050-8230037",
+    contactEmail: "alex@wayo.co.il",
+    contactLinkedin: "לינקדאין של וויו",
+    contactAlex: "אלכס ריזינסקי",
+    footerText: "© 2026 Wayo. כל הזכויות שמורות."
   }
 };
 
-let currentLang = 'en';
+// ===== State =====
+let currentLang = "en";
 
-langBtn.addEventListener('click', () => {
-  currentLang = currentLang === 'en' ? 'he' : 'en';
-  applyTranslation(currentLang);
-});
+// ===== DOM Helpers =====
+function $(sel) { return document.querySelector(sel); }
+function $$(sel) { return document.querySelectorAll(sel); }
 
-function applyTranslation(lang) {
+// ===== Language Toggle =====
+function setLanguage(lang) {
+  currentLang = lang;
   const t = translations[lang];
-  body.setAttribute('dir', lang === 'he' ? 'rtl' : 'ltr');
-  langBtn.textContent = t.lang;
-
-  document.getElementById('navServices').textContent = t.navServices;
-  document.getElementById('navWhy').textContent = t.navWhy;
-  document.getElementById('navCustomers').textContent = t.navCustomers;
-  document.getElementById('navContact').textContent = t.navContact;
-  document.getElementById('navCta').textContent = t.navCta;
-
-  document.getElementById('heroBadge').textContent = t.heroBadge;
-  document.getElementById('heroH1').innerHTML = t.heroH1;
-  document.getElementById('heroTagline').textContent = t.heroTagline;
-
-  document.getElementById('stat1').textContent = t.stat1;
-  document.getElementById('stat1l').textContent = t.stat1l;
-  document.getElementById('stat2').textContent = t.stat2;
-  document.getElementById('stat2l').textContent = t.stat2l;
-  document.getElementById('stat3').textContent = t.stat3;
-  document.getElementById('stat3l').textContent = t.stat3l;
-  document.getElementById('stat4').textContent = t.stat4;
-  document.getElementById('stat4l').textContent = t.stat4l;
-
-  document.getElementById('ctaPrimary').textContent = t.ctaPrimary;
-  document.getElementById('ctaSecondary').textContent = t.ctaSecondary;
-
-  document.getElementById('servLabel').textContent = t.servLabel;
-  document.getElementById('servH2').textContent = t.servH2;
-  document.getElementById('servP').textContent = t.servP;
-  document.getElementById('whyLabel').textContent = t.whyLabel;
-  document.getElementById('whyH2').textContent = t.whyH2;
-  document.getElementById('whyP').textContent = t.whyP;
-  document.getElementById('custLabel').textContent = t.custLabel;
-  document.getElementById('custH2').textContent = t.custH2;
-  document.getElementById('custP').textContent = t.custP;
-  document.getElementById('contLabel').textContent = t.contLabel;
-  document.getElementById('contH2').textContent = t.contH2;
-  document.getElementById('contP').textContent = t.contP;
-
-  document.getElementById('footerText').textContent = t.footer;
+  document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
+  document.documentElement.lang = lang;
+  $$("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (t[key]) el.textContent = t[key];
+  });
 }
 
-// Smooth scroll offset for fixed nav
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function(e) {
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) {
-      e.preventDefault();
-      const top = target.getBoundingClientRect().top + window.scrollY - 72;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
+// ===== Mobile Nav =====
+function initMobileNav() {
+  const hamburger = $(".hamburger");
+  const nav = $(".header__nav");
+  hamburger.addEventListener("click", () => {
+    hamburger.classList.toggle("active");
+    nav.classList.toggle("open");
   });
-});
-
-// Scroll-reveal animation
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  $$(".header__links a").forEach(link => {
+    link.addEventListener("click", () => {
+      hamburger.classList.remove("active");
+      nav.classList.remove("open");
+    });
   });
-}, { threshold: 0.1 });
+}
 
-document.querySelectorAll('.service-card, .why-card, .customer-logo').forEach(el => {
-  el.classList.add('reveal');
-  observer.observe(el);
+// ===== Init =====
+document.addEventListener("DOMContentLoaded", () => {
+  initMobileNav();
+  $(".lang-toggle").addEventListener("click", () => {
+    setLanguage(currentLang === "en" ? "he" : "en");
+  });
+  setLanguage("en");
 });
-
-// Add reveal CSS
-const style = document.createElement('style');
-style.textContent = `.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.5s,transform 0.5s}.reveal.visible{opacity:1;transform:none}`;
-document.head.appendChild(style);
