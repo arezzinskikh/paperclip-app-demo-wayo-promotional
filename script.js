@@ -148,9 +148,73 @@ function initMobileNav() {
   });
 }
 
+// ===== Smooth Scroll =====
+function initSmoothScroll() {
+  $$('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener("click", e => {
+      const href = anchor.getAttribute("href");
+      if (href === "#") return;
+      const target = $(href);
+      if (!target) return;
+      e.preventDefault();
+      const offset = 104; // sticky header height
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: "smooth" });
+    });
+  });
+}
+
+// ===== Scroll Reveal =====
+function initReveal() {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add("visible");
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  $$(".service-card, .why-card, .customer-logo, .contact-item, .stat").forEach((el, i) => {
+    el.classList.add("reveal");
+    el.style.transitionDelay = `${(i % 5) * 70}ms`;
+    observer.observe(el);
+  });
+}
+
+// ===== Image Fallback =====
+function initImageFallback() {
+  $$(".customer-logo img").forEach(img => {
+    img.addEventListener("error", function() {
+      const name = this.alt || "Logo";
+      const span = document.createElement("span");
+      span.textContent = name;
+      span.style.cssText = "font-weight:700;font-size:0.85rem;color:#2B4C7E;padding:8px;display:block;text-align:center;";
+      this.parentNode.replaceChild(span, this);
+    });
+  });
+}
+
+// ===== Sticky Nav Shadow =====
+function initNavShadow() {
+  const header = $(".header");
+  if (!header) return;
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 8) {
+      header.style.boxShadow = "0 2px 16px rgba(0,0,0,.12)";
+    } else {
+      header.style.boxShadow = "0 1px 4px rgba(0,0,0,.06)";
+    }
+  }, { passive: true });
+}
+
 // ===== Init =====
 document.addEventListener("DOMContentLoaded", () => {
   initMobileNav();
+  initSmoothScroll();
+  initReveal();
+  initImageFallback();
+  initNavShadow();
   $(".lang-toggle").addEventListener("click", () => {
     setLanguage(currentLang === "en" ? "he" : "en");
   });

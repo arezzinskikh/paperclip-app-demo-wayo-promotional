@@ -483,3 +483,18 @@ img {
 [dir="rtl"] .contact-item {
   flex-direction: row-reverse;
 }
+[dir="rtl"] .service-card__ai-badge {
+  right: auto;
+  left: 16px;
+}
+
+/* ===== Scroll Reveal ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
